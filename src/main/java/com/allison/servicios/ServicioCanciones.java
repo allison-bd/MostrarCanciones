@@ -1,0 +1,24 @@
+package com.allison.servicios;
+
+import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import com.allison.modelos.Cancion;
+import com.allison.repositorios.RepositorioCanciones;
+
+@Service
+public class ServicioCanciones {
+
+    @Autowired
+    private RepositorioCanciones repositorioCanciones;
+
+    // Método para obtener todas las canciones
+    public List<Cancion> obtenerTodasLasCanciones() {
+        return repositorioCanciones.findAll();
+    }
+
+    // Método para obtener la canción por la id
+    public Cancion obtenerCancionPorId(Long id) {
+        return repositorioCanciones.findById(id).orElse(null);
+    }
+}
