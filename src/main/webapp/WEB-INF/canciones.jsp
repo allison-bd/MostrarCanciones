@@ -26,5 +26,6 @@
             </c:forEach>
         </tbody>
     </table>
+	<a href="/canciones/formulario/agregar">Agregar Canción</a>
 </body>
 </html>

@@ -8,6 +8,10 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import com.allison.modelos.Cancion;
 import com.allison.servicios.ServicioCanciones;
+import jakarta.validation.Valid;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 
 @Controller
 public class ControladorCanciones {
@@ -27,5 +31,19 @@ public class ControladorCanciones {
         Cancion cancion = servicioCanciones.obtenerCancionPorId(idCancion);
         model.addAttribute("cancion", cancion);
         return "detalleCancion.jsp";
+    }
+    
+    @GetMapping("/canciones/formulario/agregar")
+    public String formularioAgregarCancion(@ModelAttribute("cancion") Cancion cancion) {
+        return "agregarCancion.jsp";
+    }
+
+    @PostMapping("/canciones/procesa/agregar")
+    public String procesarAgregarCancion(@Valid @ModelAttribute("cancion") Cancion cancion, BindingResult result) {
+        if (result.hasErrors()) {
+            return "agregarCancion.jsp";
+        }
+        servicioCanciones.agregarCancion(cancion);
+        return "redirect:/canciones";
     }
 }
