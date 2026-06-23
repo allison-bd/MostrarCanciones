@@ -25,4 +25,9 @@ public class ServicioCanciones {
     public Cancion agregarCancion(Cancion cancion) {
         return repositorioCanciones.save(cancion);
     }
+    
+    // Método para actualizar la canción a la base de datos
+    public Cancion actualizarCancion(Cancion cancion) {
+        return repositorioCanciones.save(cancion);
+    }
 }
