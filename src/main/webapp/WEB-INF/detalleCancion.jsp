@@ -14,5 +14,9 @@
     <p><strong>Idioma:</strong> ${cancion.idioma}</p>
     <a href="/canciones">Volver a lista de canciones</a>
 	<a href="/canciones/formulario/editar/${cancion.id}">Editar</a>
+	<form action="/canciones/eliminar/${cancion.id}" method="post">
+	    <input type="hidden" name="_method" value="delete"/>
+	    <input type="submit" value="Eliminar"/>
+	</form>
 </body>
 </html>

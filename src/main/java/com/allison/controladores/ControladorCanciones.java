@@ -12,6 +12,7 @@ import jakarta.validation.Valid;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.DeleteMapping;
 
 @Controller
 public class ControladorCanciones {
@@ -60,6 +61,12 @@ public class ControladorCanciones {
             return "editarCancion.jsp";
         }
         servicioCanciones.actualizarCancion(cancion);
+        return "redirect:/canciones";
+    }
+    
+    @DeleteMapping("/canciones/eliminar/{idCancion}")
+    public String procesarEliminarCancion(@PathVariable Long idCancion) {
+        servicioCanciones.eliminarCancion(idCancion);
         return "redirect:/canciones";
     }
 }

@@ -30,4 +30,9 @@ public class ServicioCanciones {
     public Cancion actualizarCancion(Cancion cancion) {
         return repositorioCanciones.save(cancion);
     }
+    
+    // Método para eliminar la canción de la base de datos
+    public void eliminarCancion(Long id) {
+        repositorioCanciones.deleteById(id);
+    }
 }
