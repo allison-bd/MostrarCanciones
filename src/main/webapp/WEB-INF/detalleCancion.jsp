@@ -8,7 +8,7 @@
 </head>
 <body>
     <h1>${cancion.titulo}</h1>
-    <p><strong>Artista:</strong> ${cancion.artista}</p>
+    <p><strong>Artista:</strong> ${cancion.artista.nombre} ${cancion.artista.apellido}</p>
     <p><strong>Álbum:</strong> ${cancion.album}</p>
     <p><strong>Género:</strong> ${cancion.genero}</p>
     <p><strong>Idioma:</strong> ${cancion.idioma}</p>

@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="form" uri="http://www.springframework.org/tags/form"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
 <!DOCTYPE html>
 <html>
 <head>
@@ -15,11 +16,16 @@
             <form:input path="titulo"/>
             <form:errors path="titulo"/>
         </p>
-        <p>
-            <form:label path="artista">Artista:</form:label>
-            <form:input path="artista"/>
-            <form:errors path="artista"/>
-        </p>
+		<p>
+		    <form:label path="artista">Artista:</form:label>
+		    <form:select path="artista">
+		        <option value="">Selecciona un artista</option>
+		        <c:forEach var="art" items="${artistas}">
+		            <option value="${art.id}">${art.nombre} ${art.apellido}</option>
+		        </c:forEach>
+		    </form:select>
+		    <form:errors path="artista"/>
+		</p>
         <p>
             <form:label path="album">Álbum:</form:label>
             <form:input path="album"/>

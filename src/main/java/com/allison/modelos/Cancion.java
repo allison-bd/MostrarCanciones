@@ -11,6 +11,9 @@ import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 import org.springframework.format.annotation.DateTimeFormat;
 import jakarta.validation.constraints.Size;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
 @Entity
 @Table(name = "canciones")
@@ -23,8 +26,9 @@ public class Cancion {
     @Size(min = 5, message = "El título debe tener al menos 5 caracteres")
     private String titulo;
     
-    @Size(min = 3, message = "El artista debe tener al menos 3 caracteres")
-    private String artista;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "artista_id")
+    private Artista artista;
     
     @Size(min = 3, message = "El álbum debe tener al menos 3 caracteres")
     private String album;
@@ -70,10 +74,10 @@ public class Cancion {
     public void setTitulo(String titulo) {
         this.titulo = titulo;
     }
-    public String getArtista() {
+    public Artista getArtista() {
         return artista;
     }
-    public void setArtista(String artista) {
+    public void setArtista(Artista artista) {
         this.artista = artista;
     }
     public String getAlbum() {

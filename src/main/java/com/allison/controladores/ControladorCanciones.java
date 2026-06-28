@@ -13,12 +13,16 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.DeleteMapping;
+import com.allison.servicios.ServicioArtistas;
 
 @Controller
 public class ControladorCanciones {
 
     @Autowired
     private ServicioCanciones servicioCanciones;
+    
+    @Autowired
+    private ServicioArtistas servicioArtistas;
 
     @GetMapping("/canciones")
     public String desplegarCanciones(Model model) {
@@ -35,13 +39,15 @@ public class ControladorCanciones {
     }
     
     @GetMapping("/canciones/formulario/agregar")
-    public String formularioAgregarCancion(@ModelAttribute("cancion") Cancion cancion) {
+    public String formularioAgregarCancion(@ModelAttribute("cancion") Cancion cancion, Model model) {
+        model.addAttribute("artistas", servicioArtistas.obtenerTodosLosArtistas());
         return "agregarCancion.jsp";
     }
 
     @PostMapping("/canciones/procesa/agregar")
-    public String procesarAgregarCancion(@Valid @ModelAttribute("cancion") Cancion cancion, BindingResult result) {
+    public String procesarAgregarCancion(@Valid @ModelAttribute("cancion") Cancion cancion, BindingResult result, Model model) {
         if (result.hasErrors()) {
+            model.addAttribute("artistas", servicioArtistas.obtenerTodosLosArtistas());
             return "agregarCancion.jsp";
         }
         servicioCanciones.agregarCancion(cancion);
